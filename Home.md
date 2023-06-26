@@ -63,3 +63,46 @@ zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.GlobalDepth.
 
 ##### Runs _ANGSD_ (SNP Calling) ~
 
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 646 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs
+```
+
+> ##### Number of SITES: 4,090,043 
+
+##### Runs _PCAone_:
+
+```
+/cluster/home/georgep/Software/PCAone/bin/PCAone --beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz --emu --threads 52 --verbose --out NLSparrow_MinInd90_SNPs_EMU
+```
+
+/cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
+
+##### Gets a `.labels` file:
+
+```
+awk '{split($0,a,"/"); print a[7]}' /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels
+```
+
+##### Gets a `.annot` file:
+
+```
+cat /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels | awk '{split($0,a,"_"); print $1"\t"a[1]}' | awk '{split($2,b,"-"); print $1"\t"b[2]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.annot
+```
+
+##### Runs [ngsAdmix--v32](http://www.popgen.dk/software/index.php/NgsAdmix) on the `.beagle` file using the [`wrapper_ngsAdmix`](https://github.com/g-pacheco/FeralPigeonGenomics/blob/main/FPG--Pipeline/FPG--Scripts/wrapper_ngsAdmix.sh):
+
+```
+module load ngsadmix/
+```
+
+```
+export N_REP=100
+
+for K in `seq -w 2 6`
+do 
+    echo NGSADMIX_BIN=/cluster/home/georgep/Software/ngsAdmix/NGSadmix /cluster/home/georgep/Scripts/wrapper_ngsAdmix.sh -P 52 -debug 1 -likes /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz -K $K -minMaf 0 -tol 1e-6 -tolLike50 1e-3 -maxiter 10000 -o /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}
+
+done
+```
+
