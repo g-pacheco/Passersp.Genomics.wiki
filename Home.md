@@ -20,7 +20,7 @@ paleomix bam dryrun --jar-root $EBROOTPICARD/ --temp-root /cluster/work/users/ge
 --destination /cluster/work/users/georgep/NLSparrow_PaleoMix/
 ```
 
-### SNP Calling (ANGSD v0.940) ~
+### SNP Calling (ANGSD v0.941) ~
 
 ##### Gets a list of samples:
 
@@ -106,3 +106,45 @@ do
 done
 ```
 
+### Pairwise Fst (ANGSD v0.941) ~
+
+##### Gets lists of samples:
+
+```
+POP=("Guglionesi" "FR0" "PI22NLD0001M")
+
+for query in ${POP[*]}
+do 
+    grep ${query} /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist > /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_${query}-Fst.BAMlist
+
+done
+
+mv /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_FR0-Fst.BAMlist /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Sales-Fst.BAMlist
+mv /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_PI22NLD0001M-Fst.BAMlist /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target-Fst.BAMlist
+```
+
+##### Runs ANGSD under `-doSaf`:
+
+> Guglionesi
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Guglionesi-Fst.BAMlist | wc -l`
+
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Guglionesi-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Guglionesi_MinInd90
+```
+
+> Sales
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Sales-Fst.BAMlist | wc -l`
+
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Sales-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Sales_MinInd90
+```
+
+> Target
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Target-Fst.BAMlist | wc -l`
+
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target_MinInd90
+```
