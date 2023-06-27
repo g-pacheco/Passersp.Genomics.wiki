@@ -148,3 +148,43 @@ N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Target-Fst.BAMl
 
 /cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target_MinInd90
 ```
+
+##### Calculates Pairwise Fst table:
+
+```
+POP=("Guglionesi" "Sales" "Target")
+
+for i1 in `seq 0 $((${#POP[@]}-2))`
+do
+    for i2 in `seq $((i1+1)) $((${#POP[@]}-1))`
+    do
+        pop1="NLSparrow_${POP[i1]}_MinInd90"
+        pop2="NLSparrow_${POP[i2]}_MinInd90"
+        N_SITES=`realSFS print $pop1.saf.idx $pop2.saf.idx | wc -l`
+        echo -ne "${POP[i1]}\t${POP[i2]}\t$N_SITES\t"
+        if [[ $N_SITES == 0 ]]; then
+            echo "NA"
+        else
+            realSFS $pop1.saf.idx $pop2.saf.idx -fold 1 -P 52 > /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.sfs
+            realSFS fst index $pop1.saf.idx $pop2.saf.idx -sfs /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.sfs -fold 1 -P 52 -fstout /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}
+            realSFS fst stats /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.fst.idx -P 52
+        fi
+    done
+done > /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_MinInd90--Fst.tsv
+```
+
+##### Calculates Pairwise Fst per sliding window:
+
+```
+POP=("Guglionesi" "Sales" "Target")
+
+for i1 in `seq 0 $((${#POP[@]}-2))`
+do
+    for i2 in `seq $((i1+1)) $((${#POP[@]}-1))`
+    do
+        pop1="${POP[i1]}"
+        pop2="${POP[i2]}"
+             realSFS fst stats2 /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.fst.idx -win 5000 -step 1000 | cut -f 2- | tail -n +2 | awk '{print $1"\t"$1":"$2"\t"$2-5000"\t"$2"\t"$3"\t"$4}' > /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_MinInd90_5K-1K_${POP[i1]}.${POP[i2]}--FstWindows.tsv 
+    done
+done
+```
