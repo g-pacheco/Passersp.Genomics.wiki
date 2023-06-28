@@ -111,7 +111,7 @@ done
 ##### Gets lists of samples:
 
 ```
-POP=("Guglionesi" "FR0" "PI22NLD0001M")
+POP=("Lesina" "Guglionesi" "FR0" "PI22NLD0001M" "PD22NLD0")
 
 for query in ${POP[*]}
 do 
@@ -121,6 +121,7 @@ done
 
 mv /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_FR0-Fst.BAMlist /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Sales-Fst.BAMlist
 mv /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_PI22NLD0001M-Fst.BAMlist /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target-Fst.BAMlist
+mv /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_PD22NLD0-Fst.BAMlist /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Companion-Fst.BAMlist
 ```
 
 ##### Runs ANGSD under `-doSaf`:
@@ -147,6 +148,22 @@ N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Sales-Fst.BAMli
 N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Target-Fst.BAMlist | wc -l`
 
 /cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Target_MinInd90
+```
+
+> Companion
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_Companion-Fst.BAMlist | wc -l`
+
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Companion-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Companion_MinInd90
+```
+
+> Lesina
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Lesina-Fst.BAMlist | wc -l`
+
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -anc /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Lesina-Fst.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -GL 1 -doSaf 1 -out /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_Lesina_MinInd90
 ```
 
 ##### Calculates Pairwise Fst table:
@@ -184,7 +201,7 @@ do
     do
         pop1="${POP[i1]}"
         pop2="${POP[i2]}"
-             realSFS fst stats2 /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.fst.idx -win 5000 -step 1000 | cut -f 2- | tail -n +2 | awk '{print $1"\t"$1":"$2"\t"$2-5000"\t"$2"\t"$3"\t"$4}' > /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_MinInd90_5K-1K_${POP[i1]}.${POP[i2]}--FstWindows.tsv 
+             realSFS fst stats2 /cluster/work/users/georgep/NLSparrow_Fst/${POP[i1]}.${POP[i2]}.fst.idx -win 5000 -step 1000 | cut -f 2- | tail -n +2 | awk '{print $1"\t"$1":"$2"\t"$2-3500"\t"$2"\t"$3"\t"$4}' | grep "chr" > /cluster/work/users/georgep/NLSparrow_Fst/NLSparrow_MinInd90_5K-1K_${POP[i1]}.${POP[i2]}--FstWindows.tsv 
     done
 done
 ```
