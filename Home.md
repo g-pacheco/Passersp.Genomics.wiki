@@ -106,6 +106,17 @@ do
 done
 ```
 
+##### Runs [evalAdmix--0.962](http://www.popgen.dk/software/index.php/EvalAdmix) on the `.beagle` file using the [`wrapper_ngsAdmix`](https://github.com/g-pacheco/FeralPigeonGenomics/blob/main/FPG--Pipeline/FPG--Scripts/wrapper_ngsAdmix.sh):
+
+
+```
+for K in `seq -w 2 7`
+do
+    /cluster/home/georgep/Software/evalAdmix/evalAdmix -beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz -fname /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.fopt.gz -qname /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.qopt -minMaf 0 -o /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.corres -P 52
+
+done
+```
+
 ### Pairwise Fst (ANGSD v0.941) ~
 
 ##### Gets lists of samples:
