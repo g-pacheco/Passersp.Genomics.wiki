@@ -25,8 +25,26 @@ paleomix bam dryrun --jar-root $EBROOTPICARD/ --temp-root /cluster/work/users/ge
 ##### Gets a list of samples:
 
 ```
-find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
+find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam | grep -v "PDOM2022NLD0070M\|PDOM2022NLD0079M\|8L\|8M" > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
 ```
+
+> Sample Breakdown:
+
+**Utrecht:** 18
+
+**Garderen:** 10
+
+**Sales:** 10
+
+**Guglionesi:** 10
+
+**Lesina:** 10
+
+**Chokpak:** 10
+
+**Target:** 01   
+
+**TOTAL:** 61 Samples 
 
 ##### Loads modules ~
 
