@@ -64,7 +64,7 @@ N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l
 /cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.depth
 ```
 
-> ##### Number of SITES: 899,586,775
+> ##### Number of SITES: 892,718,137
 
 ##### Creates a `.mean` file containing the average `Global Depth` of each outputted `loci`:
 
@@ -86,7 +86,7 @@ N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l
 /cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 646 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs
 ```
 
-> ##### Number of SITES: 4,090,043 
+> ##### Number of SITES: 1,574,884 
 
 ##### Runs _PCAone_:
 
