@@ -86,7 +86,14 @@ N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l
 /cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 646 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs
 ```
 
-> ##### Number of SITES: 1,574,884 
+> ##### Number of SITES: 1,574,884
+
+##### Gets Missing Data (_Genotype Likelihoods_):
+
+```
+N_SITES=`zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz | tail -n +2 | wc -l`
+zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz | tail -n +2 | perl /cluster/home/georgep/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels - | awk -v N_SITESawk="$N_SITES" '{print $1"\t"$3"\t"$3*100/N_SITESawk}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow_MinInd90_SNPs.GL-MissingData.txt
+```
 
 ##### Runs _PCAone_:
 
