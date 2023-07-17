@@ -25,26 +25,28 @@ paleomix bam dryrun --jar-root $EBROOTPICARD/ --temp-root /cluster/work/users/ge
 ##### Gets a list of samples:
 
 ```
-find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam | grep -v "PDOM2022NLD0070M\|PDOM2022NLD0079M\|8L\|8M" > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
+find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam | grep -v "PDOM2022NLD0046M\|PDOM2022NLD0083F\|PDOM2022NLD0070M\|PDOM2022NLD0079M\|8L\|8M" > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
 ```
 
 > Sample Breakdown:
 
-**Utrecht:** 18
+**Utrecht:** 16 OK
 
-**Garderen:** 10
+**Garderen:** 2 OK
 
-**Sales:** 10
+**Sales:** 10 OK
 
-**Guglionesi:** 10
+**Guglionesi:** 10 OK
 
-**Lesina:** 10
+**Crotone:** 10 OK
 
-**Chokpak:** 10
+**Lesina:** 10 OK
 
-**Target:** 01   
+**Chokpak:** 10 OK
 
-**TOTAL:** 61 Samples 
+**Target:** 01 OK  
+
+**TOTAL:** 69 Samples 
 
 ##### Loads modules ~
 
@@ -57,14 +59,29 @@ module load Anaconda3/2022.10
 conda activate /cluster/home/georgep/Software/Parallel
 ```
 
+```
+awk '$2 > 1000 {print $1":"}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep -v "chrZ\|mtDNA" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list
+```
+
+```
+awk '$2 > 1000 {print $1":"}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep "chrZ" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list
+```
+
 ##### Runs _ANGSD_ (Global Depth) ~
 
 ```
 N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.depth
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.Autosomes.depth
 ```
 
-> ##### Number of SITES: 892,718,137
+> ##### Number of SITES: ,,
+
+```
+N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.Sexual.depth
+```
+
+> ##### Number of SITES: ,,
 
 ##### Creates a `.mean` file containing the average `Global Depth` of each outputted `loci`:
 
