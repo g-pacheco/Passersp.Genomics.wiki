@@ -100,7 +100,7 @@ zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.GlobalDepth.
 
 ```
 N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 646 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 640 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.MinInd90.Autosomes_SNPs
 ```
 
 > ##### Number of SITES: 1,574,884
