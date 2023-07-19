@@ -30,17 +30,17 @@ find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam | grep -v "PDOM2022NLD
 
 > Sample Breakdown:
 
-**Utrecht:** 16 OK
+**Utrecht:** 16 OK 
 
-**Garderen:** 2 OK
+**Garderen:** 2 
 
 **Sales:** 10 OK
 
-**Guglionesi:** 10 OK
+**Guglionesi:** 10 
 
-**Crotone:** 10 OK
+**Crotone:** 10 
 
-**Lesina:** 10 OK
+**Lesina:** 10 
 
 **Chokpak:** 10 OK
 
