@@ -118,12 +118,24 @@ zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.
 /cluster/home/georgep/Software/PCAone/bin/PCAone --beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz --emu --threads 52 --verbose --out NLSparrow_MinInd90_SNPs_EMU
 ```
 
-/cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
+
+##### Creates a distance matrix using the `.beagle` file using [`ngsDist`](https://github.com/fgvieira/ngsDist):
+
+```
+/cluster/home/georgep/Software/ngsDist/ngsDist --n_threads 52 --geno /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.MinInd90.Autosomes_TMP_SNPs.beagle.gz --pairwise_del --seed 5 --probs --n_ind 465 --n_sites 482673 --labels /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels --out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.dist
+```
+
+
+##### Performs MDS using [`get_PCA.R`](https://github.com/layka-pacheco/FeralPigeonGenomics/blob/main/FPG--Pipeline/FPG--Scripts/get_PCA.R):
+
+```
+tail -n +3 /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.dist | Rscript --vanilla --slave /cluster/home/georgep/Scripts/get_PCA.R --no_header --data_symm -n 10 -m "mds" -o /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.mds
+```
 
 ##### Gets a `.labels` file:
 
 ```
-awk '{split($0,a,"/"); print a[7]}' /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels
+awk '{split($0,a,"/"); print a[10]}' /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels
 ```
 
 ##### Gets a `.annot` file:
