@@ -270,3 +270,9 @@ do
     done
 done
 ```
+
+##### SNP Calling with GATK4:
+
+```
+gatk --java-options "-Xmx32g" HaplotypeCaller --input /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/SNPCalling/Oi.txt --reference /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta --output NLSparrow.MinInd90.Autosomes_SNPs.bcf.gz
+```
