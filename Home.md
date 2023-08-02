@@ -276,3 +276,11 @@ done
 ```
 gatk --java-options "-Xmx32g" HaplotypeCaller --input /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/SNPCalling/Oi.txt --reference /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta --output NLSparrow.MinInd90.Autosomes_SNPs.bcf.gz
 ```
+
+##### Converts .BAMs to .CRAMs:
+
+```
+module load SAMtools/1.17-GCC-12.2.0
+
+samtools view -T /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -C -o /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/Crotone498.HouseSparrow_18-11-14_Masked.cram /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/Crotone498.HouseSparrow_18-11-14_Masked.bam
+```
