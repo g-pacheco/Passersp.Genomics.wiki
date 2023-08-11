@@ -112,6 +112,12 @@ N_SITES=`zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNP
 zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz | tail -n +2 | perl /cluster/home/georgep/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels - | awk -v N_SITESawk="$N_SITES" '{print $1"\t"$3"\t"$3*100/N_SITESawk}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow_MinInd90_SNPs.GL-MissingData.txt
 ```
 
+##### Creates a `.bed` file containing only scaffolds longer than 500Kb:
+
+```
+awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/resources/genome/passer_domesticus_YYY_1.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/passer_domesticus_YYY_1.CHRGreaterThan500Kb.bed
+```
+
 ##### Runs _PCAone_:
 
 ```
