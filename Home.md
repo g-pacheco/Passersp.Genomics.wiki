@@ -300,3 +300,9 @@ do
 
 done
 ```
+
+##### Filter VCF:
+
+```
+/cluster/home/georgep/Software/bcftools/bcftools view /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.gz -m2 -M2 -v snps | bcftools filter -s LowQual -e '%QUAL<30' | bcftools view - -i 'F_MISSING<=0.1' | bcftools view - -q 0.02:minor | bcftools query - -H -f "%CHROM\t%POS\t%QUAL\t%FILTER\t%DP\n" | awk 'NR == 1 || $4 == "PASS"' | cut -f 1,2,5 | sed -r 's/# //g; s/\[[0-9]+\]//g; s/:GT//g' > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.GlobalDepth.tsv
+```
