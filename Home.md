@@ -317,3 +317,23 @@ done
 NUM=200
 cat results/variants/germline/snv/AllSamples_haplotypecaller.GlobalDepth.tsv | awk -v NUM=$NUM 'awk NR == 1 || NR % NUM == 0' | gzip > results/variants/germline/snv/AllSamples_haplotypecaller.GlobalDepth.Subset.gz
 ```
+
+
+##### Gets `.pos` file:
+
+```
+zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.LD.pos
+```
+
+##### Calculates LD Using `ngsLD`:
+
+```
+/cluster/home/georgep/Software/ngsLD/ngsLD --n_threads 52 --geno /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Fil tered.beagle.gz --probs --n_ind 71 --n_sites 3153456 --max_kb_dist 100 --pos /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.LD.pos | pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.Filtered.LD.gz
+```
+
+
+##### LD Pruning Using `prune_graph`:
+
+```
+zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.Filtered.LD.gz | /cluster/home/georgep/Software/prune_graph/target/release/prune_graph --n-threads 2 --weight-field "column_7" --weight-filter "column_3 <= 100000 && column_7 >= 0.2" --out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.Filtered.LD.pruneIN --out-excl /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.Filtered.LD.pruneOUT
+```
