@@ -328,7 +328,7 @@ module load pigz/2.7-GCCcore-11.3.0
 ##### Gets `.pos` file:
 
 ```
-zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.LD.pos
+zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.LD.pos
 ```
 
 ##### Calculates LD Using `ngsLD`:
@@ -365,7 +365,7 @@ sed -z 's/\t/_/g' /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_
 ##### Calculates LD Using `ngsLD`:
 
 ```
-/cluster/home/georgep/Software/ngsLD/ngsLD --n_threads 52 --geno /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.beagle.gz --probs --n_ind 71 --n_sites 218124 --max_kb_dist 100 --pos /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Corrected.LD.pruneIN.pos | pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.beagle.gz
+/cluster/home/georgep/Software/ngsLD/ngsLD --n_threads 52 --geno /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.beagle.gz --probs --n_ind 71 --n_sites 218124 --max_kb_dist 100 --pos /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Corrected.LD.pruneIN.pos | pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.LD.gz
 ```
 
 
@@ -386,6 +386,3 @@ zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/Al
 --pos /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Corrected.LD.pruneIN.pos | \
 pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.beagle.gz
 ```
-
-
-cd
