@@ -27,7 +27,11 @@ cat /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotA /clu
 java -jar ${EBROOTBEAGLE}/beagle.jar gt=AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.gz out=AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.gz impute=true nthreads=12 window=10000 overlap=1000 gprobs=false
 ```
 
-shapeit4.2 --thread 12 --input AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.gz --window 0.5 --output AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased 
+```
+CHR=("chr9" "chr10" "chr11")
+
+shapeit4.2 --thread 12 --input AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.gz --region chr10 --window 0.5 --output AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased
+```
 
 ##### Gets `.geno` file:
 
