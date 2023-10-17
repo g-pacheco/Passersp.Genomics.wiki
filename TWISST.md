@@ -49,5 +49,4 @@ python /cluster/home/georgep/Scripts/phyml_sliding_windows.py --phyml /cluster/h
 ```
 python /cluster/home/georgep/Software/twisst/twisst.py -t AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.SW50.trees.gz -w AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.SW50.Weights.csv.gz -g House -g Italian -g Spanish -g Target --groupsFile /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot 
 ```
-
-awk '{split($0,a," "); print a[1]"_SAMPLE""\t"a[2]}' /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot | less -S  
+***  
