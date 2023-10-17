@@ -9,6 +9,12 @@ awk '{if ($1 ~ /FR0/ || /PD22NLD0146F/ || /PD22NLD0147F/ || /PDOM2022NLD0/) {$2 
 }' /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot
 ```
 
+##### To phase data:
+
+```
+java -jar ${EBROOTBEAGLE}/beagle.jar gt=AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.gz out=AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.gz impute=true nthreads=12 window=10000 overlap=1000 gprobs=false
+```
+
 ##### Gets `.geno` file:
 
 ```
