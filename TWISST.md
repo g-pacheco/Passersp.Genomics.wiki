@@ -55,6 +55,8 @@ source /cluster/home/georgep/Software/twisst/TWISST/bin/activate
 ```
 CHR=("chr1" "chr2" "chr3" "chr4" "chr5" "chr6" "chr7" "chr8" "chr9" "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr16" "chr17" "chr18" "chr19" "chr20" "chr21" "chr22" "chr23" "chr24" "chr25" "chr26" "chr27" "chr28" "chr1A")
 
+for query in ${CHR[*]}
+do
     python /cluster/home/georgep/Scripts/parseVCF.py -i AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.Phased.gz --skipIndels --minQual 30 | gzip > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.Phased.geno.gz
 
 done
@@ -63,10 +65,32 @@ done
 ##### Generates phylogenies in sliding windows:
 
 ```
-python /cluster/home/georgep/Scripts/phyml_sliding_windows.py --phyml /cluster/home/georgep/Software/phyml/src/phyml -T 4 -g AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.geno.gz --prefix AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.SW50 -w 50 --windType sites --model GTR --optimise n
+CHR=("chr1" "chr1A" "chr2" "chr3" "chr4" "chr5" "chr6" "chr7" "chr8" "chr9" "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr16" "chr17" "chr18" "chr19" "chr20" "chr21" "chr22" "chr23" "chr24" "chr25" "chr26" "chr27" "chr28")
+
+for query in ${CHR[*]}
+do
+    python /cluster/home/georgep/Scripts/phyml_sliding_windows.py --phyml /cluster/home/georgep/Software/phyml/src/phyml -T 12 -g AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.Phased.geno.gz --prefix AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.SW250 -w 250 --windType sites --model GTR --optimise n
+
+done
 ```
 
 ```
-python /cluster/home/georgep/Software/twisst/twisst.py -t AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.SW50.trees.gz -w AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.CHR10.Phased.SW50.Weights.csv.gz -g House -g Italian -g Spanish -g Target --groupsFile /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot 
+CHR=("chr1" "chr1A" "chr2" "chr3" "chr4" "chr5" "chr6" "chr7" "chr8" "chr9" "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr17" "chr18" "chr19" "chr20" "chr21" "chr22" "chr23" "chr24" "chr26" "chr27" "chr28")
+
+for query in ${CHR[*]}
+do
+    python /cluster/home/georgep/Software/twisst/twisst.py -t AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.Phased.SW250.trees.gz -w AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.Phased.SW250.Weights.csv.gz -g House -g Italian -g Spanish -g Target --groupsFile /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot
+
+done
+```
+
+```
+CHR=("chr1" "chr1A" "chr2" "chr3" "chr4" "chr5" "chr6" "chr7" "chr8" "chr9" "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr17" "chr18" "chr19" "chr20" "chr21" "chr22" "chr23" "chr24" "chr26" "chr27" "chr28")
+
+for query in ${CHR[*]}
+do
+    mv AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.SW250.data.tsv AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.${query}.SW250.data.txt
+
+done
 ```
 ***  
