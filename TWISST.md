@@ -93,4 +93,9 @@ do
 
 done
 ```
+
+##### The TWISST results were plotted using the Rscript below:
+
+- [`NLSparrow--TWISST.R`](https://github.com/g-pacheco/NLSparrow/blob/main/NLSparrow--Pipeline/NLSparrow--Plots/NLSparrow--TWISST/NLSparrow--TWISST.R)
+***
 ***  
