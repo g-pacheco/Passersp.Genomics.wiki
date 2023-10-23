@@ -7,17 +7,11 @@ awk '{if ($1 ~ /FR0/ || /PD22NLD0146F/ || /PD22NLD0147F/ || /PDOM2022NLD0/) {$2 
       else {$2 = "Target"}
      print $0
 }' /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot
-```
 
-```
 awk '{split($0,a," "); print a[1]"_SAMPLE_A""\t"a[2]}' /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotA
-```
 
-```
 sed -z 's/SAMPLE_A/SAMPLE_B/g' /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotA > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotB
-```
 
-```
 cat /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotA /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annotB | sort -k 1,1h > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.TWISST.annot
 ```
 
