@@ -4,7 +4,7 @@
 
 
 > Documentation outlining the pipeline's workflow.  
-> Please, contact George Pacheco ([george.pacheco@ibv.uio.no](mailto:george.pacheco@ibv.uio.no)) should any questions arise.
+> Please, contact **George Pacheco** ([george.pacheco@ibv.uio.no](mailto:george.pacheco@ibv.uio.no)) should any questions arise.
 ***
 
 - Please navigate through the individual pages for detailed information on specific analyses.
