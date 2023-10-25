@@ -1,25 +1,3 @@
-### Processing & Mapping (PaleoMix v1.3.8) ~
-
-##### Loads modules ~
-
-```
-module --quiet purge
-module --ignore-cache load PALEOMIX/1.3.8-foss-2022a
-module load SAMtools/1.17-GCC-12.2.0
-module load picard/3.0.0-Java-17
-module load BWA/0.7.17-GCCcore-11.3.0
-```
-
-##### Sets work ~
-
-```
-paleomix bam dryrun --jar-root $EBROOTPICARD/ --temp-root /cluster/work/users/georgep/NLSparrow_PaleoMix/ \
---max-threads 42 --adapterremoval-max-threads 7 --bwa-max-threads 7 --log-level debug \
---log-file /cluster/work/users/georgep/NLSparrow_PaleoMix/NLSparrow_PaleoMix_3.log \
-/cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/NLSparrow_PaleoMix.yaml \
---destination /cluster/work/users/georgep/NLSparrow_PaleoMix/
-```
-
 ### SNP Calling (ANGSD v0.941) ~
 
 ##### Gets a list of samples:
