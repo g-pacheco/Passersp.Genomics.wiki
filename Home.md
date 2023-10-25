@@ -387,13 +387,15 @@ zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/Al
 pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsLD/AllSamples_haplotypecaller.raw.vcf.FilteredUp.Weight2.Pruned.beagle.gz
 ```
 
-
 ##### Filters `.beagle` file for `Autosomes` chromosomes::
 
 ```
 zcat AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.Pruned.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list - | pigz -p 2 > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.Pruned.OnlyAutosomes.beagle.gz
 ```
 
+```
+zcat AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20_OnlyPDOM2022NLD0046M.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list - | pigz -p 2 > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20_OnlyPDOM2022NLD0046M.OnlyAutosomes.beagle.gz
+```
 
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep -v "chrZ\|mtDNA" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list
