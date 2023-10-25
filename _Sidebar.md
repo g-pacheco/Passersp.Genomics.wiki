@@ -1,4 +1,4 @@
-* [**NLSparrow--Pipeline**](https://github.com/g-pacheco/NLSarrow/wiki)  
+* [**NLSparrow--Pipeline**](https://github.com/g-pacheco/NLSparrow/wiki)
 #
 
 * [**1. Data Access**](https://github.com/g-pacheco/NLSparrow/wiki/1.-Data-Access)
