@@ -12,96 +12,12 @@
 - Be aware that the codes presented here were tailored to be used on our server, thus some level of adaptation is required when running these codes elsewhere.
 #
 
-### SNP Calling (ANGSD v0.941) ~
-
-##### Gets a list of samples:
-
-```
-find /cluster/work/users/georgep/NLSparrow_PaleoMix/*.bam | grep -v "PDOM2022NLD0046M\|PDOM2022NLD0083F\|PDOM2022NLD0070M\|PDOM2022NLD0079M\|8L\|8M" > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist
-```
-
-> Sample Breakdown:
-
-**Utrecht:** 16 OK 
-
-**Garderen:** 2 
-
-**Sales:** 10 OK
-
-**Guglionesi:** 10 
-
-**Crotone:** 10 
-
-**Lesina:** 10 
-
-**Chokpak:** 10 OK
-
-**Target:** 01 OK  
-
-**TOTAL:** 69 Samples 
-
-##### Loads modules ~
-
-```
-module load angsd/0.940-GCC-11.2.0
-module load pigz/2.7-GCCcore-11.3.0
-module load BEDTools/2.30.0-GCC-11.3.0
-module load BCFtools/1.15.1-GCC-11.3.0
-module load Anaconda3/2022.10
-conda activate /cluster/home/georgep/Software/Parallel
-```
-
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep -v "chrZ\|mtDNA" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list
 ```
 
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep "chrZ" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list
-```
-
-##### Runs _ANGSD_ (Global Depth) ~
-
-```
-N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.Autosomes.depth
-```
-
-> ##### Number of SITES: ,,
-
-```
-N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 2 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -maxDepth $((N_IND*1000)) -doCounts 1 -dumpCounts 2 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.Sexual.depth
-```
-
-> ##### Number of SITES: ,,
-
-##### Creates a `.mean` file containing the average `Global Depth` of each outputted `loci`:
-
-```
-zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.depth.pos.gz | awk 'NR>1 {print $1"\t"$2-1"\t"$2"\t"$3}' | gzip > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.GlobalDepth.gz
-```
-
-##### Subsets from this `.GlobalDepth` file:
-
-```
-NUM=100
-zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.GlobalDepth.gz | awk -v NUM=$NUM 'awk NR == 1 || NR % NUM == 0' | gzip > /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90.GlobalDepth.Subset.gz
-```
-
-##### Runs _ANGSD_ (SNP Calling) ~
-
-```
-N_IND=`cat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -rf /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list -bam /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $((N_IND*90/100)) -geno_minDepth 3 -setMaxDepth 640 -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.02 -doCounts 1 -dumpCounts 2 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -doHaploCall 1 -out /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.MinInd90.Autosomes_SNPs
-```
-
-> ##### Number of SITES: 1,574,884
-
-##### Gets Missing Data (_Genotype Likelihoods_):
-
-```
-N_SITES=`zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz | tail -n +2 | wc -l`
-zcat /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz | tail -n +2 | perl /cluster/home/georgep/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels - | awk -v N_SITESawk="$N_SITES" '{print $1"\t"$3"\t"$3*100/N_SITESawk}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow_MinInd90_SNPs.GL-MissingData.txt
 ```
 
 ##### Creates a `.bed` file containing only scaffolds longer than 500Kb:
@@ -114,20 +30,6 @@ awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pac
 
 ```
 /cluster/home/georgep/Software/PCAone/bin/PCAone --beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz --emu --threads 52 --verbose --out NLSparrow_MinInd90_SNPs_EMU
-```
-
-
-##### Creates a distance matrix using the `.beagle` file using [`ngsDist`](https://github.com/fgvieira/ngsDist):
-
-```
-/cluster/home/georgep/Software/ngsDist/ngsDist --n_threads 52 --geno /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.MinInd90.Autosomes_TMP_SNPs.beagle.gz --pairwise_del --seed 5 --probs --n_ind 465 --n_sites 482673 --labels /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels --out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.dist
-```
-
-
-##### Performs MDS using [`get_PCA.R`](https://github.com/layka-pacheco/FeralPigeonGenomics/blob/main/FPG--Pipeline/FPG--Scripts/get_PCA.R):
-
-```
-tail -n +3 /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.dist | Rscript --vanilla --slave /cluster/home/georgep/Scripts/get_PCA.R --no_header --data_symm -n 10 -m "mds" -o /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_MDS/NLSparrow.MinInd90.Autosomes_TMP_SNPs.mds
 ```
 
 ##### Gets a `.labels` file:
