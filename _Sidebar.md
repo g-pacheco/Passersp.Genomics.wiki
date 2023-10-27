@@ -1,4 +1,4 @@
-* [**NLSparrow--Pipeline**](https://github.com/g-pacheco/NLSparrow/wiki)
+* [**Y150239 Genomics | Pipeline**](https://github.com/g-pacheco/NLSparrow/wiki)
 #
 * [**1. Data Access**](https://github.com/g-pacheco/NLSparrow/wiki/1.-Data-Access)
 * [**2. Data Processing**](https://github.com/g-pacheco/NLSparrow/wiki/2.-Data-Processing)
