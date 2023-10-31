@@ -26,12 +26,6 @@ awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_g
 awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/resources/genome/passer_domesticus_YYY_1.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/passer_domesticus_YYY_1.CHRGreaterThan500Kb.bed
 ```
 
-##### Runs _PCAone_:
-
-```
-/cluster/home/georgep/Software/PCAone/bin/PCAone --beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz --emu --threads 52 --verbose --out NLSparrow_MinInd90_SNPs_EMU
-```
-
 ##### Gets a `.labels` file:
 
 ```
