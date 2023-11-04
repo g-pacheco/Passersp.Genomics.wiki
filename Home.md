@@ -32,10 +32,6 @@ awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pac
 awk '{split($0,a,"/"); print a[10]}' /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels
 ```
 
-```
-grep -v "PDOM2022NLD0083F" /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.OnlyPDOM2022NLD0046M.labels
-```
-
 ##### Gets a `.annot` file:
 
 ```
@@ -175,6 +171,14 @@ pigz -p 52 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSpar
 
 ```
 zcat AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.Pruned.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list - | pigz -p 2 > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.Pruned.OnlyAutosomes.beagle.gz
+```
+
+```
+zcat AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20_OnlyPDOM2022NLD0046M.beagle.gz | awk 'NR==FNR{x[$1]++} NR!=FNR && (FNR == 1 || x[$1]){print}' /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list - | pigz -p 2 > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20.Pruned.OnlyAutosomes.beagle.gz
+```
+
+```
+zgrep -v "chrZ" AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20_OnlyPDOM2022NLD0046M.beagle.gz | pigz -p 2 > AllSamples_haplotypecaller.raw.vcf.Filtered.MAF20_OnlyPDOM2022NLD0046M.OnlyAutosomes.beagle.gz
 ```
 
 ```
