@@ -1,6 +1,6 @@
 # Y150239 Genomics | Pipeline
 
-#### **George Pacheco** [![Foo](https://github.com/g-pacheco/FeralPigeonGenomics/blob/main/FPG--Pipeline/FPG--GitHubAuxiliaryFiles/ORCIDGreenRoundIcon.png)](https://orcid.org/0000-0002-9367-6813)
+#### **George Pacheco** [![Foo](https://github.com/g-pacheco/Y150239Genomics/blob/main/FPG--Pipeline/FPG--GitHubAuxiliaryFiles/ORCIDGreenRoundIcon.png)](https://orcid.org/0000-0002-9367-6813)
 
 
 > Documentation outlining the pipeline's workflow.  
