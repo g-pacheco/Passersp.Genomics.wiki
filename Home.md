@@ -32,6 +32,10 @@ awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pac
 awk '{split($0,a,"/"); print a[10]}' /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow.BAMlist | awk '{split($0,b,"."); print b[1]}' > /cluster/work/users/georgep/NLSparrow_Auxiliary/NLSparrow.labels
 ```
 
+```
+zgrep "#CHROM" results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.gz | cut -f 10- | sed 's/_SAMPLE//g' | tr "\t" "\n" > results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.labels
+```
+
 ##### Gets a `.annot` file:
 
 ```
