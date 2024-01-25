@@ -12,6 +12,22 @@
 - Be aware that the codes presented here were tailored to be used on our server, thus some level of adaptation is required when running these codes elsewhere.
 #
 
+
+##### Gets a list of samples:
+
+```
+find /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/*.bam | grep -v "TreeSparrow_2kflye_pilon1\|TreeSparrow_PacBio_V2" | grep -f /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.list > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist
+```
+
+
+##### Runs _ANGSD_:
+
+```
+N_IND=`cat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist | wc -l`
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist -rf /projects/mjolnir1/people/dqm353/Pigeons/Reference/DanishTumbler_Dovetail_ReRun_ChrGreater1kb.id -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 20 -minQ 20 -minInd $((N_IND*95/100)) -geno_minDepth 2 -setMaxDepth 55645 -postCutoff 0.95 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics
+```
+
+
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep -v "chrZ\|mtDNA" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list
 ```
@@ -115,6 +131,14 @@ module load pigz/2.7-GCCcore-11.3.0
 
 ```
 zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.LD.pos
+```
+
+```
+zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.Allosome.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.Allosome.pos
+```
+
+```
+zcat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.Autosomes.mafs.gz | tail -n +2 | cut -f 1,2 > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/NLSparrow_SNPCalling/results/variants/germline/snv/AllSamples_haplotypecaller.raw.vcf.Filtered.NoKinship.NoTree.Autosomes.pos
 ```
 
 ##### Calculates LD Using `ngsLD`:
