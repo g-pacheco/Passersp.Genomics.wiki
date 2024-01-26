@@ -83,7 +83,7 @@ done
 ```
 for K in `seq -w 2 7`
 do
-    /cluster/home/georgep/Software/evalAdmix/evalAdmix -beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz -fname /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.fopt.gz -qname /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.qopt -minMaf 0 -o /cluster/work/users/georgep/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.corres -P 52
+    /cluster/home/georgep/Software/evalAdmix/evalAdmix -beagle /cluster/work/users/georgep/NLSparrow_ANGSD/NLSparrow_MinInd90_SNPs.beagle.gz -fname /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.fopt.gz -qname /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.qopt -minMaf 0 -o /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/NLSparrow_ngsAdmix/NLSparrow_MinInd90_SNPs.${K}.corres -P 52
 
 done
 ```
