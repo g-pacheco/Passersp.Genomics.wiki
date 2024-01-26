@@ -19,14 +19,21 @@
 find /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/*.bam | grep -v "TreeSparrow_2kflye_pilon1\|TreeSparrow_PacBio_V2" | grep -f /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.list > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist
 ```
 
+##### Creates a `.bed` file containing only scaffolds longer than 500Kb & the mtDNA:
+
+```
+awk '$2 >= 500000 || $1 == "mtDNA" {print $1":"}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/house_sparrow_genome_assembly-18-11-14_masked.CHRGreaterThan500Kb.mtDNA.list
+```
 
 ##### Runs _ANGSD_:
 
 ```
 N_IND=`cat /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist | wc -l`
-/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist -rf /projects/mjolnir1/people/dqm353/Pigeons/Reference/DanishTumbler_Dovetail_ReRun_ChrGreater1kb.id -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 20 -minQ 20 -minInd $((N_IND*95/100)) -geno_minDepth 2 -setMaxDepth 55645 -postCutoff 0.95 -doCounts 1 -GL 1 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doGeno 3 -doPlink 2 -dumpCounts 2 -doHaploCall 1 -out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics
+MinInd=$(awk 'BEGIN{printf "%.0f", '"$N_IND * 95 / 100 + 0.5"'}')
+/cluster/home/georgep/Scripts/wrapper_angsd.sh -debug 2 -nThreads 52 -ref /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta -bam /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics.BAMlist -rf /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/house_sparrow_genome_assembly-18-11-14_masked.CHRGreaterThan500Kb.mtDNA.list -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 -minMapQ 30 -minQ 30 -minInd $MinInd -geno_minDepth 5 -setMaxDepth $((N_IND*1000)) -postCutoff 0.95 -SNP_pval 1e-6 -MinMaf 0.015 -doCounts 1 -GL 2 -doGlf 2 -doMajorMinor 1 -doMaf 1 -doPost 2 -doBcf 1 -doGeno 19 --ignore-RG -dumpCounts 2 -out /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/Y150239Genomics
 ```
 
+micromamba create --root-prefix ../TMP --name snakemake_env --channel conda-forge —channel bioconda --channel snakemake
 
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep -v "chrZ\|mtDNA" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlyAutosomes.list
@@ -34,12 +41,6 @@ awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_g
 
 ```
 awk '$2 > 1000 {print $1}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai | grep "chrZ" > /cluster/work/users/georgep/NLSparrow_Auxiliary/house_sparrow_genome_assembly-18-11-14_masked.OnlySexual.list
-```
-
-##### Creates a `.bed` file containing only scaffolds longer than 500Kb:
-
-```
-awk '$2 >= 500000 {print $1"\t"0"\t"$2-1}' /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/resources/genome/passer_domesticus_YYY_1.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/BatchesTEST/passer_domesticus_YYY_1.CHRGreaterThan500Kb.bed
 ```
 
 ##### Gets a `.labels` file:
