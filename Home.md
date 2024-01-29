@@ -22,6 +22,10 @@ find /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Processing/OUT/*.bam | 
 ##### Creates a `.bed` file containing only scaffolds longer than 500Kb & the mtDNA:
 
 ```
+awk '$2 >= 500000 || $1 == "mtDNA" {print $1"\t"0"\t"$2}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Y150239Genomics_VariantCalling/house_sparrow_genome_assembly-18-11-14_masked.CHRGreaterThan500Kb.mtDNA.bed
+```
+
+```
 awk '$2 >= 500000 || $1 == "mtDNA" {print $1":"}' /cluster/projects/nn9244k/sparrow/ref/house_sparrow_genome_assembly-18-11-14_masked.fasta.fai > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ANGSDRuns/house_sparrow_genome_assembly-18-11-14_masked.CHRGreaterThan500Kb.mtDNA.list
 ```
 
