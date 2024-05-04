@@ -58,6 +58,17 @@ do
 
 done
 ```
+##### Gets a `.labels` file:
+
+```
+for K in `seq -w 2 7`
+do
+        for query in Autosomes Allosome
+        do
+zgrep "#CHROM"                                       /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Y150239Genomics_VariantCalling/results/variants/germline/snv/AllSamples_bcftools.raw.vcf.Filtered.Autosomes.NoKinship.NoTreeSparrow.gz | cut -f 10- | sed 's/_SAMPLE//g' | tr "\t" "\n" > /cluster/projects/nn9244k/sparrow/Pacheco/NLSparrow/Analyses/Y150239Genomics_ngsAdmix/AllSamples_bcftools.raw.vcf.Filtered.${query}.NoKinship.NoTreeSparrow.MAFfiltered.Pruned.K${K}.labels
+        done
+done
+```
 
 ##### Gets a `.annot` file:
 
