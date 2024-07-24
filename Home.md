@@ -9,5 +9,5 @@
 
 - Please go through the individual pages for detailed information on specific analyses.
 - All scripts and downstream files are readily available from this repository.
-- Please remember that the codes presented here were tailored to be used on our server, so some level of adaptation is required when running these codes elsewhere.
+- Please remember that the codes presented here were tailored to be used on our servers. Therefore, some level of adaptation is required when running these codes elsewhere.
 #
