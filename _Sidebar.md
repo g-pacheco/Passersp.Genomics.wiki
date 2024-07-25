@@ -7,5 +7,7 @@
 * [**5. SNP & Sample Filtering**](https://github.com/g-pacheco/Y150239Genomics/wiki/5.-SNP-&-Sample-Filtering)
 * [**6. Linkage Disequilibrium**](https://github.com/g-pacheco/Y150239Genomics/wiki/6.-Linkage-Disequilibrium)
 * [**7. Principal Component Analysis**](https://github.com/g-pacheco/Y150239Genomics/wiki/7.-Principal-Component-Analysis)
+  - [**PCA Plotting R Script**](https://github.com/g-pacheco/Y150239Genomics/blob/main/Y150239Genomics--Pipeline/Y150239Genomics--Plots/Y150239Genomics--PCA/Y150239Genomics--PCA.R)
+  - [**PCA Plot**](https://github.com/g-pacheco/Y150239Genomics/blob/main/Y150239Genomics--Pipeline/Y150239Genomics--Plots/Y150239Genomics--PCA/Y150239Genomics--PCA.png)
 * [**8. Ancestral Proportions**](https://github.com/g-pacheco/Y150239Genomics/wiki/8.-Ancestral-Proportions)
 * [**9. Topology Weighting**](https://github.com/g-pacheco/Y150239Genomics/wiki/9.-Topology-Weighting)
