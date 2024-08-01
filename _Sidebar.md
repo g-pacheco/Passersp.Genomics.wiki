@@ -4,6 +4,8 @@
 * [**2. Read Processing & Mapping**](https://github.com/g-pacheco/Y150239Genomics/wiki/2.-Read-Processing-&-Mapping)
 * [**3. Variant Calling**](https://github.com/g-pacheco/Y150239Genomics/wiki/3.-Variant-Calling)
 * [**4. Kinship Analysis**](https://github.com/g-pacheco/Y150239Genomics/wiki/4.-Kinship-Analysis)
+  * [**Y150239Genomics--Kinship.R**](https://github.com/g-pacheco/Y150239Genomics/blob/main/Y150239Genomics--Pipeline/Y150239Genomics--Plots/Y150239Genomics--Kinship/Y150239Genomics--Kinship.R)
+  * [**Y150239Genomics--Kinship.png**](https://github.com/g-pacheco/Y150239Genomics/blob/main/Y150239Genomics--Pipeline/Y150239Genomics--Plots/Y150239Genomics--Kinship/Y150239Genomics--Kinship.png)
 * [**5. SNP & Sample Filtering**](https://github.com/g-pacheco/Y150239Genomics/wiki/5.-SNP-&-Sample-Filtering)
 * [**6. Linkage Disequilibrium**](https://github.com/g-pacheco/Y150239Genomics/wiki/6.-Linkage-Disequilibrium)
 * [**7. Principal Component Analysis**](https://github.com/g-pacheco/Y150239Genomics/wiki/7.-Principal-Component-Analysis)
