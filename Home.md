@@ -1,7 +1,6 @@
 # Y150239 Genomics | Pipeline
 
-#### **George Pacheco** [![Foo](https://github.com/g-pacheco/Y150239Genomics/blob/main/Y150239Genomics--Pipeline/Y150239Genomics--GitHubAuxiliaryFiles/ORCIDGreenRoundIcon.png)](https://orcid.org/0000-0002-9367-6813)
-
+#### **George Pacheco** [:globe_with_meridians:](https://g-pacheco.github.io/)
 
 > Documentation outlining the pipeline's workflow.  
 > Please, contact **George Pacheco** ([george.pacheco@ibv.uio.no](mailto:george.pacheco@ibv.uio.no)) should any questions arise.
