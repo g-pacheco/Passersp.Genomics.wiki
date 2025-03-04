@@ -1,7 +1,7 @@
 * [**_Passer_ sp. Genomics | Pipeline**](https://github.com/g-pacheco/Y150239Genomics/wiki)
 #
 * [**1. Data Access**](https://github.com/g-pacheco/Y150239Genomics/wiki/1.-Data-Access)
-* [**2. Read Processing & Mapping**](https://github.com/g-pacheco/Y150239Genomics/wiki/2.-Read-Processing-&-Mapping)
+* [**2. Read Processing, Mapping & Metrics**](https://github.com/g-pacheco/Y150239Genomics/wiki/2.-Read-Processing-&-Mapping)
 * [**3. Variant Calling**](https://github.com/g-pacheco/Y150239Genomics/wiki/3.-Variant-Calling)
 * [**4. Kinship Analysis**](https://github.com/g-pacheco/Y150239Genomics/wiki/4.-Kinship-Analysis)
 * [**5. SNP & Sample Filtering**](https://github.com/g-pacheco/Y150239Genomics/wiki/5.-SNP-&-Sample-Filtering)
