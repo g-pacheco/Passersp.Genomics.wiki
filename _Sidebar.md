@@ -8,4 +8,4 @@
 * [**6. Linkage Disequilibrium**](https://github.com/g-pacheco/Y150239Genomics/wiki/6.-Linkage-Disequilibrium)
 * [**7. Principal Component Analysis**](https://github.com/g-pacheco/Y150239Genomics/wiki/7.-Principal-Component-Analysis)
 * [**8. Ancestral Proportions**](https://github.com/g-pacheco/Y150239Genomics/wiki/8.-Ancestral-Proportions)
-* [**9. Topology Weighting**](https://github.com/g-pacheco/Y150239Genomics/wiki/9.-Topology-Weighting)
+* [**9. Topology Weighting**](https://github.com/g-pacheco/Y150239Genomics/wiki/9.-Topology-Weighting-&-GO-Analysis)
