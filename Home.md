@@ -1,4 +1,4 @@
-# Y150239 Genomics | Pipeline
+# _Passer_ sp. Genomics | Pipeline
 
 #### **George Pacheco** [:globe_with_meridians:](https://g-pacheco.github.io/)
 
