@@ -1,6 +1,6 @@
 # Y150239 Genomics | Pipeline
 
-#### **George Pacheco** [:globe_with_meridians:](https://g-pacheco.github.io/)
+#### **George Pacheco** <a href="https://g-pacheco.github.io/" target="_blank">🌐</a>
 
 > Documentation outlining the pipeline's workflow.  
 > Please, contact **George Pacheco** ([george.pacheco@ibv.uio.no](mailto:george.pacheco@ibv.uio.no)) should any questions arise.
