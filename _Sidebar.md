@@ -1,4 +1,4 @@
-* [**Y150239 Genomics | Pipeline**](https://github.com/g-pacheco/Y150239Genomics/wiki)
+* [**_Passer_ sp. Genomics | Pipeline**](https://github.com/g-pacheco/Y150239Genomics/wiki)
 #
 * [**1. Data Access**](https://github.com/g-pacheco/Y150239Genomics/wiki/1.-Data-Access)
 * [**2. Read Processing & Mapping**](https://github.com/g-pacheco/Y150239Genomics/wiki/2.-Read-Processing-&-Mapping)
