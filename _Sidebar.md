@@ -1,7 +1,7 @@
 * [**_Passer_ sp. Genomics | Pipeline**](https://github.com/g-pacheco/Passersp.Genomics/wiki)
 #
-* [**00. Map**](https://github.com/g-pacheco/Passersp.Genomics/wiki/00.-Map)
-* [**01. Data Access**](https://github.com/g-pacheco/Passersp.Genomics/wiki/01.-Data-Access)
+* [**00. Data Access**](https://github.com/g-pacheco/Passersp.Genomics/wiki/00.-Data-Access)
+* [**01. Map**](https://github.com/g-pacheco/Passersp.Genomics/wiki/01.-Map)
 * [**02. Read Processing & Mapping**](https://github.com/g-pacheco/Passersp.Genomics/wiki/02.-Read-Processing-&-Mapping)
 * [**03. Variant Calling**](https://github.com/g-pacheco/Passersp.Genomics/wiki/03.-Variant-Calling)
 * [**04. Kinship Analysis**](https://github.com/g-pacheco/Passersp.Genomics/wiki/04.-Kinship-Analysis)
