@@ -11,3 +11,4 @@
 * [**08. Ancestral Proportions**](https://github.com/g-pacheco/Passersp.Genomics/wiki/08.-Ancestral-Proportions)
 * [**09. Triangular Plot**](https://github.com/g-pacheco/Passersp.Genomics/wiki/09.-Triangular-Plot)
 * [**10. Topology Weighting**](https://github.com/g-pacheco/Passersp.Genomics/wiki/10.-Topology-Weighting)
+* [**11. GO Analysis**](https://github.com/g-pacheco/Passersp.Genomics/wiki/11.-GO-Analysis)
