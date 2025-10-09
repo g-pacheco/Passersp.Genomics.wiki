@@ -10,4 +10,4 @@
 * [**07. Principal Component Analysis**](https://github.com/g-pacheco/Passersp.Genomics/wiki/07.-Principal-Component-Analysis)
 * [**08. Ancestral Proportions**](https://github.com/g-pacheco/Passersp.Genomics/wiki/08.-Ancestral-Proportions)
 * [**09. Triangular Plot**](https://github.com/g-pacheco/Passersp.Genomics/wiki/09.-Triangular-Plot)
-* [**10. Topology Weighting & GO Analysis**](https://github.com/g-pacheco/Passersp.Genomics/wiki/10.-Topology-Weighting-&-GO-Analysis)
+* [**10. Topology Weighting**](https://github.com/g-pacheco/Passersp.Genomics/wiki/10.-Topology-Weighting)
